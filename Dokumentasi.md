@@ -7,12 +7,14 @@ composer require o2system/o2bootstrap:"dev-master"
 
 Cara menginisialisasi O2Bootstrap
 ----------------------
+
 ```php
 use O2System\Bootstrap;
 
 
 Label
 ----------------------
+
 ```php
 
 /**
@@ -25,6 +27,7 @@ echo $bootstrap->label->danger($label_name)->render();
 
 Badge
 ----------------------
+
 ```php
 
 /**
@@ -38,8 +41,8 @@ echo $bootstrap->badge->danger($label)->render();
 
 Alert
 ----------------------
-```php
 
+```php
 /**
 * pilihan label function primary(), default(), info(), success(), warning(), danger() 
 * 
@@ -71,6 +74,7 @@ echo $bootstrap->alert->title('Warning!!!')->dismissible()->icon('glyphicon glyp
 
 Jumbotron
 ----------------------
+
 ```php
 
 contoh membuat jumbotron
@@ -79,6 +83,7 @@ echo $bootstrap->jumbotron->build('content','test')->set_id('test')->link('label
 
 Panel
 ----------------------
+
 ```php
 
 contoh membuat Panel
@@ -87,6 +92,7 @@ echo $bootstrap->panel->error('heading')->content('content')->footer('&copy; o2s
 
 Input
 ----------------------
+
 ```php
 
 echo $bootstrap->input->build('label','name')->radio('value')->render();
@@ -98,6 +104,7 @@ $bootstrap->addon->large($content,'addon')->prepend('@')->render();
 
 Breadcrumb
 ----------------------
+
 ```php
 
 struktur array
@@ -112,6 +119,7 @@ echo $bootstrap->breadcrumb->build($data)->render();
 
 Progress Bar
 ----------------------
+
 ```php
 /**
 * @param numeric $value example: 50,80,100
@@ -123,6 +131,7 @@ echo $bootstrap->progress->danger($value)->striped($flag)->render();
 
 Well
 ----------------------
+
 ```php
 /**
 *@param string $content HTML string
@@ -131,6 +140,7 @@ echo $bootstrap->well->large($content)->render();
 
 Tabs
 ----------------------
+
 ```php
                       $tabsdata = array(
                             array('link'=>'home',
@@ -149,6 +159,7 @@ Tabs
 
 Navbar
 ----------------------
+
 ```php
 
 struktur array untuk sub menu
@@ -168,6 +179,7 @@ echo $bootstrap->navbar->inverse(array(array('name'=>'home','link'=>'#'),
 
 Image
 ----------------------
+
 ```php
 echo $bootstrap->image->circle('image_link','style')->render();
 
