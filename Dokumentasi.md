@@ -267,6 +267,7 @@ echo $bootstrap->button->danger('string_label','type(button or submit)')->href('
 
 
 function list : large(), small(), tiny(), icon(), tiny(), medium(), block(), disable(), active(), left(), right()
+```
 
 Button
 ----------------------
