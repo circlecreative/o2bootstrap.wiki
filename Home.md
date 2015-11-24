@@ -12,7 +12,7 @@ Another amazing product from [PT. Lingkar Kreasi (Circle Creative)][1], released
 Documentation
 -------
 * [English](https://github.com/circlecreative/o2bootsrap/wiki/Documentation-(EN))
-* [Indonesian](https://github.com/circlecreative/o2bootsrap/wiki/Documentation-(ID))
+* [Indonesian](https://github.com/circlecreative/o2bootstrap/wiki/Dokumentasi)
 
 Credits
 -------
