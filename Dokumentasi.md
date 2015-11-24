@@ -352,4 +352,25 @@ echo $bootstrap->table->render();
 ```
 
 
+Form
+----------------------
+```php
+//structure array for form
+        $form_field = array(
+                array('label'=>'Nama Depan','name'=>'first_name','type'=>'text','value'=>''),
+                array('label'=>'Nama Belakang','name'=>'last_name','type'=>'text','value'=>''),
+                array('label'=>'Email','name'=>'email','type'=>'email','value'=>''),
+                array('label'=>'Password','name'=>'password','type'=>'password','value'=>'')
 
+            );
+
+        $action = 'www.yubidua.com/form';
+        $method = 'post';
+
+example inline form
+---
+
+echo $bootstrap->form->inline($form_field,$action,$method)->set_id('form-user')->render();
+
+function list : horizontal() & vertical()
+```
