@@ -7,14 +7,13 @@ composer require o2system/o2bootstrap:"dev-master"
 
 Cara menginisialisasi O2Bootstrap
 ----------------------
-
 ```php
 use O2System\Bootstrap;
+```
 
 
 Label
 ----------------------
-
 ```php
 
 /**
@@ -24,10 +23,10 @@ Label
 */
 
 echo $bootstrap->label->danger($label_name)->render();
+```
 
 Badge
 ----------------------
-
 ```php
 
 /**
@@ -37,6 +36,7 @@ Badge
 */
 
 echo $bootstrap->badge->danger($label)->render();
+```
 
 
 Alert
@@ -70,29 +70,28 @@ echo $bootstrap->alert->title('Warning!!!')->dismissible()->icon('glyphicon glyp
                 'require username',
                 'require password'
             ))->render();
-
+```
 
 Jumbotron
 ----------------------
-
 ```php
 
 contoh membuat jumbotron
 
 echo $bootstrap->jumbotron->build('content','test')->set_id('test')->link('label','http://www.hsjdjjshjd.com','danger')->render();
+```
 
 Panel
 ----------------------
-
 ```php
 
 contoh membuat Panel
 
 echo $bootstrap->panel->error('heading')->content('content')->footer('&copy; o2system.com')->render();
+```
 
 Input
 ----------------------
-
 ```php
 
 echo $bootstrap->input->build('label','name')->radio('value')->render();
@@ -101,10 +100,10 @@ echo $bootstrap->input->build('label','name')->radio('value')->render();
 
 $content = $bootstrap->breadcrumb->build($data)->render();
 $bootstrap->addon->large($content,'addon')->prepend('@')->render();
+```
 
 Breadcrumb
 ----------------------
-
 ```php
 
 struktur array
@@ -116,6 +115,7 @@ $data= array(
         );
 
 echo $bootstrap->breadcrumb->build($data)->render();
+```
 
 Progress Bar
 ----------------------
@@ -127,20 +127,19 @@ Progress Bar
 */
 
 echo $bootstrap->progress->danger($value)->striped($flag)->render();
-
+```
 
 Well
 ----------------------
-
 ```php
 /**
 *@param string $content HTML string
 */
 echo $bootstrap->well->large($content)->render();
+```
 
 Tabs
 ----------------------
-
 ```php
                       $tabsdata = array(
                             array('link'=>'home',
@@ -156,10 +155,10 @@ Tabs
 
  echo $bootstrap->tabs->standard($tabsdata)->render();
 
+```
 
 Navbar
 ----------------------
-
 ```php
 
 struktur array untuk sub menu
@@ -176,12 +175,13 @@ echo $bootstrap->navbar->inverse(array(array('name'=>'home','link'=>'#'),
                                         ))
                                 ->brand('TEST')->render();
 
+```
 
 Image
 ----------------------
-
 ```php
 echo $bootstrap->image->circle('image_link','style')->render();
+```
 
 
 
