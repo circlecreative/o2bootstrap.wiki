@@ -27,6 +27,25 @@ class Home extends Controller
 
 ```
 
+Factory Class
+----------------------
+```php
+
+//function in the factory 
+
+1 . set_id($id)  // set HTML ID   string $id
+
+2 . set_attributes($attributes) // set HTML attributes  array $attributes 
+
+3 .  set_classes($class) // set HTML attributes class    array $class
+
+4 .  add_class($class) //  add HTML attributes class   array $class
+
+5 . add_attributes($name,$value) // add HTML attributes  string $name , string $value
+
+
+```
+
 
 Label
 ----------------------
@@ -74,7 +93,7 @@ echo $bootstrap->alert->success($label)->render();
 * @param string $label  label
 */
 
-echo $bootstrap->alert->success($label)->dismissible->render();
+echo $bootstrap->alert->success($label)->dismissible()->render();
 
 
 /**
@@ -82,9 +101,9 @@ echo $bootstrap->alert->success($label)->dismissible->render();
 * 
 */
 
-echo $bootstrap->alert->title('Warning!!!')->dismissible()->icon('glyphicon glyphicon-exclamation-sign')->error(array(
-                'require username',
-                'require password'
+echo $bootstrap->alert->title('string_title')->dismissible()->icon('glyphicon glyphicon-exclamation-sign')->error(array(
+                'string_field1',
+                'string_field2'
             ))->render();
 ```
 
@@ -92,30 +111,36 @@ Jumbotron
 ----------------------
 ```php
 
-contoh membuat jumbotron
 
-echo $bootstrap->jumbotron->build('content','test')->set_id('test')->link('label','http://www.hsjdjjshjd.com','danger')->render();
+echo $bootstrap->jumbotron->build('header','Description')->set_id('id_name_for_style_css')->link('label','link (exp: http://www.o2system.com/class/o2bootstrap)','bootstrap_style (exp: danger, info, success, etc..)')->render();
 ```
 
 Panel
 ----------------------
 ```php
+/**
+* style : danger, success, info , warning, default, primary
+*/
 
-contoh membuat Panel
-
-echo $bootstrap->panel->error('heading')->content('content')->footer('&copy; o2system.com')->render();
+echo $bootstrap->panel->error('string_heading')->content('string_content')->footer('string_footer')->render();
 ```
 
 Input
 ----------------------
 ```php
 
-echo $bootstrap->input->build('label','name')->radio('value')->render();
+/**
+* for all input type 
+*/
+echo $bootstrap->input->build('string_label','string_name')->radio('string_value')->render();
 
 //Input Addon
+//Inisialisasi class input
+use O2System\Bootstrap\Factory\Input;
 
-$content = $bootstrap->breadcrumb->build($data)->render();
-$bootstrap->addon->large($content,'addon')->prepend('@')->render();
+$input= new Input;
+$content = $input->build('string_label','string_name')->text('string_value')->render();
+$bootstrap->addon->large($content)->prepend('@')->render();
 ```
 
 Breadcrumb
@@ -138,11 +163,14 @@ Progress Bar
 
 ```php
 /**
+* style : danger, info, success, warning, default, primary
+*
 * @param numeric $value example: 50,80,100
 * $flag number $flag 1=active  
 */
 
 echo $bootstrap->progress->danger($value)->striped($flag)->render();
+
 ```
 
 Well
@@ -152,6 +180,9 @@ Well
 *@param string $content HTML string
 */
 echo $bootstrap->well->large($content)->render();
+
+function list : larage(), small().
+
 ```
 
 Tabs
@@ -159,17 +190,23 @@ Tabs
 ```php
                       $tabsdata = array(
                             array('link'=>'home',
-                                'content'=>$string,
+                                'content'=>content_home,
                                 'icon'=>'glyphicon glyphicon-remove'),
                             array('link'=>'profile',
-                                'content'=>$string,
+                                'content'=>content_profile,
                                 'icon'=>'glyphicon glyphicon-plus'),
                             array('link'=>'message',
-                                'content'=>$string,
+                                'content'=>content_mesage,
                                 'icon'=>'glyphicon glyphicon-music')
                             );
 
  echo $bootstrap->tabs->standard($tabsdata)->render();
+
+//function list: 
+
+1 . standard() //for bootstrap tabs standard 
+
+2 . pills() // for bootstrap tabs pilss
 
 ```
 
@@ -191,14 +228,86 @@ echo $bootstrap->navbar->inverse(array(array('name'=>'home','link'=>'#'),
                                         ))
                                 ->brand('TEST')->render();
 
+//function list :  
+
+1 . default() //for default bootstrap navbar 
+
+2 . inverse() // for inverse bootrap navbar
+
+3 . top() // for bootstrap top navbar position
+
+4 . bottom() // for bootstrap bottom navbar position
+
+5 . brand() // for brand or title in navbar 
+
 ```
 
 Image
 ----------------------
 ```php
 echo $bootstrap->image->circle('image_link','style')->render();
+
+function list :
+
+1 . circle() //for bootstrap image circle
+
+2 . reounded() // for bootstrap image rounded
+
+3 . responsive() // for bootstrap image responsive  
+
 ```
 
+Button
+----------------------
+```php
+/**
+* style :  danger, info, success, warning, default, primary
+*/
+echo $bootstrap->button->danger('string_label','type(button or submit)')->large()->icon('glyph , fa etc..')->render();
+
+
+function list : large(), small(), tiny(), icon(), tiny(), medium(), block(), disable(), active(), left(), right()
+
+
+// Button dropdown & dropup
+
+//structure array for dropdown and dropup menu
+        $drop = array(
+                        array('name'=>'Header',
+                                'link'=>'#',
+                                'divider'=>'',
+                                'header'=>TRUE),
+                        array('name'=>'DIVIDer',
+                                'link'=>'#',
+                                'divider'=>TRUE,
+                                'disable'=>''
+                                ),
+                        array('name'=>'Disable',
+                                'link'=>'#',
+                                'disable'=>TRUE,
+                                'divider'=>''
+                                )
+                    );
+
+/**/exp dropup
+echo $bootstrap->button->danger('string_label')->icon('glyphicon glyphicon-envelope')->dropup($drop)->render();
+
+/**/exp dropdown
+echo $bootstrap->button->danger('string_label')->icon('glyphicon glyphicon-envelope')->dropdown($drop)->render();
+
+//Button Group
+/**/structure array for button group and button toolbar
+        $button = array(array('name'=>'1','style'=>'danger','type'=>'button'),
+                        array('name'=>'2','style'=>'success','type'=>'submit'));
+$bootstrap->button->group($button,'postion: left or right');
+
+
+//Button Toolbar
+
+$bootstrap->button->toolbar($button,'left');
+
+
+```
 
 
 
