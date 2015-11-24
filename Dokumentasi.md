@@ -257,6 +257,17 @@ function list :
 
 ```
 
+Link
+----------------------
+```php
+/**
+* style :  danger, info, success, warning, default, primary
+*/
+echo $bootstrap->button->danger('string_label','type(button or submit)')->href('string_link')->icon('glyph , fa etc..')->render();
+
+
+function list : large(), small(), tiny(), icon(), tiny(), medium(), block(), disable(), active(), left(), right()
+
 Button
 ----------------------
 ```php
