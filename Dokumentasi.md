@@ -296,13 +296,23 @@ echo $bootstrap->button->danger('string_label')->icon('glyphicon glyphicon-envel
 echo $bootstrap->button->danger('string_label')->icon('glyphicon glyphicon-envelope')->dropdown($drop)->render();
 
 //Button Group
-/**/structure array for button group and button toolbar
+/**/structure array for button group
         $button = array(array('name'=>'1','style'=>'danger','type'=>'button'),
                         array('name'=>'2','style'=>'success','type'=>'submit'));
 $bootstrap->button->group($button,'postion: left or right');
 
 
 //Button Toolbar
+/**/structure array for button toolbar
+$button = array(
+            array(
+                array(
+                    array('name'=>'1','style'=>'danger','type'=>'button'),
+                    array('name'=>'5','style'=>'info','type'=>'button'))),
+            array(
+                array(
+                    array('name'=>'2','style'=>'success','type'=>'submit')))
+            );
 
 $bootstrap->button->toolbar($button,'left');
 
