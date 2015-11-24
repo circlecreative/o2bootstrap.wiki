@@ -315,7 +315,9 @@ $bootstrap->button->group($button,'postion: left or right');
 
 
 //Button Toolbar
-/**/structure array for button toolbar
+/**
+* structure array for button toolbar
+*/
 $button = array(
             array(
                 array(
@@ -331,6 +333,23 @@ $bootstrap->button->toolbar($button,'left');
 
 ```
 
+Table
+----------------------
+```php
+$bootstrap->table->set_headers(['id' => 'ID', 'title' => 'Title']);
+$bootstrap->table->set_rows(array(
+                               array(
+                                     'id' => 1,
+                                     'title' => 'Testing'
+                                   ),
+                              array(
+                                     'id' => 2,
+                                     'title' => 'Testing 2'
+                                    )
+                           ));
+$bootstrap->table->striped()->responsive();
+echo $bootstrap->table->render();
+```
 
 
 
