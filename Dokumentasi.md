@@ -8,7 +8,23 @@ composer require o2system/o2bootstrap:"dev-master"
 Cara menginisialisasi O2Bootstrap
 ----------------------
 ```php
+
 use O2System\Bootstrap;
+
+class Home extends Controller
+{
+     public function __construct()
+    {
+        parent::__construct();
+    }
+
+    public function form()
+    {
+         $bootstrap = new Bootstrap;
+         $bootstrap->class_builder->function($param)->render();
+    }
+}
+
 ```
 
 
