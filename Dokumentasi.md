@@ -364,7 +364,7 @@ Form
 
             );
 
-        $action = 'www.yubidua.com/form';
+        $action = 'www.o2system.com/form';
         $method = 'post';
 
 example inline form
