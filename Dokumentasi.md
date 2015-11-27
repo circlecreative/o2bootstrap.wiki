@@ -216,17 +216,24 @@ Navbar
 
 struktur array untuk sub menu
 $child = array(
-              array('name'=>'link1',
-                    'link'=>'#'),
-              array('name'=>'link2',
-             'link'=>'#')
-        );
-echo $bootstrap->navbar->inverse(array(array('name'=>'home','link'=>'#'),
-                                        array('name'=>'page1','link'=>'#'),
-                                        array('name'=>'page2','link'=>'#','child'=>$child),
-                                        array('name'=>'page3','link'=>'#')
+                    array('name'=>'drop1','link'=>'#','type'=>'header'),
+                    array('name'=>'drop2','link'=>'#','type'=>''));
+
+             $bootstrap->navbar->add_class('navbar-right');
+        echo $bootstrap->navbar->nav(array(array('name'=>'home','attr'=>['link'=>'#','class'=>'page-scroll']),
+                                        array('name'=>'page1','attr'=>['link'=>'#','class'=>'page-scroll']),
+                                        array('name'=>'page2','attr'=>['link'=>'#','class'=>'page-scroll'],'child'=>$child),
+                                        array('name'=>'page3','attr'=>['link'=>'#','class'=>'page-scroll'])
                                         ))
-                                ->brand('TEST')->render();
+                                ->render();
+
+$bootstrap->navbar->add_class('navbar-right');
+        echo $bootstrap->navbar->inverse(array(array('name'=>'home','attr'=>['link'=>'#','class'=>'page-scroll']),
+                                        array('name'=>'page1','attr'=>['link'=>'#','class'=>'page-scroll']),
+                                        array('name'=>'page2','attr'=>['link'=>'#','class'=>'page-scroll'],'child'=>$child),
+                                        array('name'=>'page3','attr'=>['link'=>'#','class'=>'page-scroll'])
+                                        ))
+                                ->render();
 
 //function list :  
 
@@ -239,6 +246,8 @@ echo $bootstrap->navbar->inverse(array(array('name'=>'home','link'=>'#'),
 4 . bottom() // for bootstrap bottom navbar position
 
 5 . brand() // for brand or title in navbar 
+
+5 . nav() // just list HTML structure  
 
 ```
 
