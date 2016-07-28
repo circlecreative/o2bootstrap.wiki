@@ -1,385 +1,832 @@
-Cara Install
-------------
-Cara terbaik untuk menginstall [O2Bootstrap](https://packagist.org/packages/o2system/o2bootstrap) dengan Menggunakan [Composer](https://getcomposer.org)
-```
-composer require o2system/o2bootstrap:"dev-master"
-```
+## Common Usage
 
-Cara menginisialisasi O2Bootstrap
-----------------------
-```php
+### Inclusion
 
-use O2System\Bootstrap;
-
-class Home extends Controller
-{
-     public function __construct()
-    {
-        parent::__construct();
-    }
-
-    public function form()
-    {
-         $bootstrap = new Bootstrap;
-         $bootstrap->class_builder->function($param)->render();
-    }
-}
-
-```
-
-Factory Class
-----------------------
-```php
-
-//function in the factory 
-
-1 . set_id($id)  // set HTML ID   string $id
-
-2 . set_attributes($attributes) // set HTML attributes  array $attributes 
-
-3 .  set_classes($class) // set HTML attributes class    array $class
-
-4 .  add_class($class) //  add HTML attributes class   array $class
-
-5 . add_attributes($name,$value) // add HTML attributes  string $name , string $value
-
-
-```
-
-
-Label
-----------------------
-```php
-
-/**
-* pilihan label function primary(), default(), info(), success(), warning(), danger() 
-* 
-* @param string $label_name  label name 
-*/
-
-echo $bootstrap->label->danger($label_name)->render();
-```
-
-Badge
-----------------------
-```php
-
-/**
-* pilihan label function primary(), default(), info(), success(), warning(), danger() 
-* 
-* @param string $label  label
-*/
-
-echo $bootstrap->badge->danger($label)->render();
-```
-
-
-Alert
-----------------------
+In the header section of php class, use the O2System Bootstrap's component as follows:
 
 ```php
-/**
-* pilihan label function primary(), default(), info(), success(), warning(), danger() 
-* 
-* @param string $label  label
-*/
-
-echo $bootstrap->alert->success($label)->render();
-
-
-/**
-* dismissible function untuk bootstrap dismissible
-* 
-* @param string $label  label
-*/
-
-echo $bootstrap->alert->success($label)->dismissible()->render();
-
-
-/**
-* contoh dengan tambahan title, icon 
-* 
-*/
-
-echo $bootstrap->alert->title('string_title')->dismissible()->icon('glyphicon glyphicon-exclamation-sign')->error(array(
-                'string_field1',
-                'string_field2'
-            ))->render();
+use O2System\Bootstrap\Factory\{{component}};
 ```
 
-Jumbotron
-----------------------
+> Replace `:Component` with O2System Bootstrap Factory Class Name.
+
+#### Example
+
 ```php
-
-
-echo $bootstrap->jumbotron->build('header','Description')->set_id('id_name_for_style_css')->link('label','link (exp: http://www.o2system.com/class/o2bootstrap)','bootstrap_style (exp: danger, info, success, etc..)')->render();
+use O2System\Bootstrap\Factory\Header;
 ```
 
-Panel
-----------------------
-```php
-/**
-* style : danger, success, info , warning, default, primary
-*/
+### Declaration
 
-echo $bootstrap->panel->error('string_heading')->content('string_content')->footer('string_footer')->render();
+Inside of the method's block, create new O2System Bootstrap Factory's component instance.
+
+```php
+$variable = new {{component}}();
 ```
 
-Input
-----------------------
+#### Example
+
 ```php
+$myButton = new Header();
+```
 
-/**
-* for all input type 
-*/
-echo $bootstrap->input->build('string_label','string_name')->radio('string_value')->render();
+#### Available O2System Bootstrap Component's Class
 
-//Input Addon
-//Inisialisasi class input
+Here are a set of components could be used in class instantiate.
+For detail description of each components, please see the [component's list](#components-class-list) section or click one of the component below:
+
+| Component's Name | Component's Name | Component's Name |
+| ---------------- | ---------------- | ---------------- |
+| [Alert](#alert) | [Article](#article) | [Badge](#badge) |
+| [Breadcrumb](#breadcrumb) | [Button](#button) | [Calendar](#calendar) |
+| [Carousel](#carousel) | [Dropdown](#dropdown) | [Embed](#embed) |
+| [Fieldset](#fieldset) | [Form](#form) | [Grid](#grid) |
+| [Group](#group) | [Header](#header) | [HTML](#html) |
+| [Image](#image) | [Input](#input) | [Jumbotron](#jumbotron) |
+| [Label](#label) | [Link](#link) | [Lists](#lists) |
+| [Media](#media) | [Modal](#modal) | [Nav](#nav) |
+| [Navbar](#navbar) | [Pager](#pager) | [Pagination](#pagination) |
+| [Panel](#panel) | [Progress](#progress) | [Slide](#slide) |
+| [Table](#table) | [Tabs](#tabs) | [Tag](#tag) |
+| [Thumbnail](#thumbnail) | [Toolbar](#toolbar) | [Well](#well) |
+
+### Modifying
+
+All components declared would be in the original shape as Bootstrap's does including its attributes.
+To modify the component, O2System Bootstrap Factory uses some methods attached to the declared component's instance.
+
+#### Example
+
+```php
+// Declare header instance
+$myHeader = new Header();
+
+// Modify its title and subtext
+$myHeader->setTitle('My Header');
+$myHeader->setSubtext( 'My Header Subtext' );
+```
+
+Please refer to available methods list for each components used.
+
+## Components Class List
+
+### Alert
+
+O2System Bootstrap Factory has four kinds of alert; **success**, **info**, **warning**, and **danger**.
+
+#### Basic Usage
+
+```php
+$alert = new Alert($content, $type);
+```
+
+##### Parameter
+
+| Variable | Type | Requirement | Description |
+| ---- | ---- | ---- | ---- |
+| `$content` | `string` | **Required** | *the text content of the alert* |
+| `$type` | `string` | **Required** | *the alert type, valid values are:* <br />`"danger"`*,* `"info"`*,* `"success"`*, and* `"warning"`*,* |
+
+##### Basic Example
+```php
+<?php
+use O2System\Bootstrap\Factory\Alert;
+...
+$alertSuccess = new Alert('This is an example of success alert', 'success');
+...
+```
+
+#### Advanced Usage
+
+This component could be manipulated using built in methods created in the class.
+
+##### Advanced Example
+
+```php
+<?php
+use O2System\Bootstrap\Factory\Alert;
+...
+$alertSuccess = new Alert('This is an example of success alert', 'success');
+
+//set a title using setTitle() method
+$alertSuccess->setTitle('This is a title', 'h2');
+...
+```
+
+##### Built In Method
+Below is a set of method could be used to manipulate the basic usage of this component:
+
+| Method's Name | Parameter | Param. Requirement | Description |
+| ---------------- | ----------- | --------- | ----------- |
+| `__clone()` | - | - | *to duplicate current allert with current configurations* |
+| `isDismissible()` | - | - | *to check if the alert is dismissable* |
+| `setTitle($title)` | `string $title` | **Required** | *to set alert's title* |
+
+### Article
+*Not yet available for current stable release*
+
+### Badge
+
+Badge is numerical indicators of how many items are associated with a link. 
+It is used to easily highlight new or unread items by adding a `<span class="badge">` to some other components.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Badge;
+...
+$badge = new Badge();
+...
+```
+#### Basic Usage
+
+```php
+$alert = new Badge($count, $component);
+```
+
+##### Parameter
+
+| Variable | Type | Requirement | Description |
+| ---- | ---- | ---- | ---- |
+| `$count` | `integer` | **Required** | *the number wants to be displayed in the badge* |
+| `$component` | `object` | **Required** | *the component where the badge is appeared* |
+
+##### Basic Example
+```php
+<?php
+use O2System\Bootstrap\Factory\Alert;
+use O2System\Bootstrap\Component\Link;
+...
+//create a badge for a link
+$badge = new Badge(40, Link( 'My Link', 'http://myurl.com' ));
+...
+```
+
+#### Advanced Usage
+
+This component could be manipulated using built in methods created in the class.
+
+##### Advanced Example
+
+```php
+<?php
+use O2System\Bootstrap\Component\Alert;
+use O2System\Bootstrap\Component\Link;
+...
+$badge = new Badge(30, Link('My Link', '#'));
+
+// set badge value which will update the badge's count to 20
+$badge->setValue(20);
+...
+```
+
+##### Built In Method
+Below is a set of method could be used to manipulate the basic usage of this component:
+
+| Method's Name | Parameter | Param. Requirement | Description |
+| ---------------- | ----------- | --------- | ----------- |
+| `setValue($count)` | `integer $count` | **Required** | *to set value of the badge* |
+| `setContainer($component)` | `string $component` | **Required** | *to set a component to where the badge should appear* |
+
+
+
+
+### Breadcrumbs
+
+Breadcrumb indicates the current page's location within a navigational hierarchy.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Breadcrumbs;
+...
+$breadcrumbs = new Breadcrumbs();
+...
+```
+
+### Button
+
+Generating a bootstrap styled button.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Button;
+...
+$button = new Button();
+...
+```
+
+### Calendar
+
+*Not yet available for current stable release*
+
+### Carousel
+
+Carousel class is a class to create a component for cycling through elements, like a carousel (slideshow).
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Carousel;
+...
+$carousel = new Carousel();
+...
+```
+
+### Dropdown
+
+A dropdown is a menu which is toggleable that allows the user to choose one value from a predefined list.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Dropdown;
+...
+$dropdown = new Dropdown();
+...
+```
+
+### Embed
+
+Embed is a class which make it possible for browsers to determine video or slideshow dimensions based on the width of their containing block by creating an intrinsic ratio that will properly scale on any device.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Embed;
+...
+$embed = new Embed();
+...
+```
+
+### Fieldset
+
+Fieldset is used to group related elements in a form and draws a box around the related elements.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Fieldset;
+...
+$fieldset = new Fieldset();
+...
+```
+
+### Form
+
+Form is a component that allows a user to enter data that is sent to a server for processing.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Form;
+...
+$form = new Form();
+...
+```
+
+### Grid
+
+Grid is used for creating page layouts through a series of rows and columns that house the content.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Grid;
+...
+$grid = new Grid();
+...
+```
+
+### Group
+
+Group is a component which collect a series of other components all together into a div block.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Group;
+...
+$group = new Group();
+...
+```
+
+### Header
+
+Header is A simple shell for an h1 to appropriately space out and segment sections of content on a page.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Header;
+...
+$header = new Header();
+...
+```
+
+### HTML
+
+*Not yet available for current stable release*
+
+### Image
+
+Image is a component to wrap an image file.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Image;
+...
+$image = new Image();
+...
+```
+
+### Input
+
+Input is a text field where user could insert short occurrence of text to be processed within a form.
+
+#### Usage
+```php
 use O2System\Bootstrap\Factory\Input;
-
-$input= new Input;
-$content = $input->build('string_label','string_name')->text('string_value')->render();
-$bootstrap->addon->large($content)->prepend('@')->render();
+...
+$input = new Input();
+...
 ```
 
-Breadcrumb
-----------------------
+### Jumbotron
+
+Jumbotron is a lightweight, flexible component that can optionally extend the entire viewport to showcase key content of a site.
+
+#### Usage
+
 ```php
-
-struktur array
-$data= array(
-              array('name'=>'link1',
-                    'link'=>'#'),
-              array('name'=>'link2',
-             'link'=>'#')
-        );
-
-echo $bootstrap->breadcrumb->build($data)->render();
+use O2System\Bootstrap\Factory\Jumbotron;
+...
+$jumbotron = new Jumbotron();
+...
 ```
 
-Progress Bar
-----------------------
+### Label
+
+Label is a text component which explains an text field component, for example input or textarea, but not limited to be used with other components.
+
+#### Usage
 
 ```php
-/**
-* style : danger, info, success, warning, default, primary
-*
-* @param numeric $value example: 50,80,100
-* $flag number $flag 1=active  
-*/
-
-echo $bootstrap->progress->danger($value)->striped($flag)->render();
-
+use O2System\Bootstrap\Factory\Label;
+...
+$label = new Label();
+...
 ```
 
-Well
-----------------------
+### Link
+
+Link is a hyperlinks which could be clicked to jump to another document or point of anchor within the same document.
+
+#### Usage
+
 ```php
-/**
-*@param string $content HTML string
-*/
-echo $bootstrap->well->large($content)->render();
-
-function list : larage(), small().
-
+use O2System\Bootstrap\Factory\Link;
+...
+$link = new Link();
+...
 ```
 
-Tabs
-----------------------
+### Lists
+
+List is a component that wrapped items into an ordered or unordered list.
+
+#### Usage
+
 ```php
-                      $tabsdata = array(
-                            array('link'=>'home',
-                                'content'=>content_home,
-                                'icon'=>'glyphicon glyphicon-remove'),
-                            array('link'=>'profile',
-                                'content'=>content_profile,
-                                'icon'=>'glyphicon glyphicon-plus'),
-                            array('link'=>'message',
-                                'content'=>content_mesage,
-                                'icon'=>'glyphicon glyphicon-music')
-                            );
-
- echo $bootstrap->tabs->standard($tabsdata)->render();
-
-//function list: 
-
-1 . standard() //for bootstrap tabs standard 
-
-2 . pills() // for bootstrap tabs pilss
-
+use O2System\Bootstrap\Factory\Lists;
+...
+$lists = new Lists();
+...
 ```
 
-Navbar
-----------------------
+### Media
+
+Media component is an abstract element used as the basis for building more complex and repetitive media objects (like video, music, etc).
+
+#### Usage
+
 ```php
-
-struktur array untuk sub menu
-$child = array(
-                    array('name'=>'drop1','link'=>'#','type'=>'header'),
-                    array('name'=>'drop2','link'=>'#','type'=>''));
-
-             $bootstrap->navbar->add_class('navbar-right');
-        echo $bootstrap->navbar->nav(array(array('name'=>'home','attr'=>['link'=>'#','class'=>'page-scroll']),
-                                        array('name'=>'page1','attr'=>['link'=>'#','class'=>'page-scroll']),
-                                        array('name'=>'page2','attr'=>['link'=>'#','class'=>'page-scroll'],'child'=>$child),
-                                        array('name'=>'page3','attr'=>['link'=>'#','class'=>'page-scroll'])
-                                        ))
-                                ->render();
-
-$bootstrap->navbar->add_class('navbar-right');
-        echo $bootstrap->navbar->inverse(array(array('name'=>'home','attr'=>['link'=>'#','class'=>'page-scroll']),
-                                        array('name'=>'page1','attr'=>['link'=>'#','class'=>'page-scroll']),
-                                        array('name'=>'page2','attr'=>['link'=>'#','class'=>'page-scroll'],'child'=>$child),
-                                        array('name'=>'page3','attr'=>['link'=>'#','class'=>'page-scroll'])
-                                        ))
-                                ->render();
-
-//function list :  
-
-1 . default() //for default bootstrap navbar 
-
-2 . inverse() // for inverse bootrap navbar
-
-3 . top() // for bootstrap top navbar position
-
-4 . bottom() // for bootstrap bottom navbar position
-
-5 . brand() // for brand or title in navbar 
-
-5 . nav() // just list HTML structure  
-
+use O2System\Bootstrap\Factory\Media;
+...
+$media = new Media();
+...
 ```
 
-Image
-----------------------
+### Modal
+
+*Not yet available for current stable release.*
+
+### Nav
+
+Navs available in Bootstrap have shared markup, starting with the base .nav class, as well as shared states.
+
+#### Usage
+
 ```php
-echo $bootstrap->image->circle('image_link','style')->render();
-
-function list :
-
-1 . circle() //for bootstrap image circle
-
-2 . reounded() // for bootstrap image rounded
-
-3 . responsive() // for bootstrap image responsive  
-
+use O2System\Bootstrap\Factory\Nav;
+...
+$nav = new Nav();
+...
 ```
 
-Link
-----------------------
+### Navbar
+
+Navbar is a navigation header that is placed at the top of the page.
+
+#### Usage
+
 ```php
-/**
-* style :  danger, info, success, warning, default, primary
-*/
-echo $bootstrap->button->danger('string_label','type(button or submit)')->href('string_link')->icon('glyph , fa etc..')->render();
-
-
-function list : large(), small(), tiny(), icon(), tiny(), medium(), block(), disable(), active(), left(), right()
+use O2System\Bootstrap\Factory\Navbar;
+...
+$navbar = new Navbar();
+...
 ```
 
-Button
-----------------------
+### Pager
+
+Pager is a form of pagination and provides previous and next buttons but has more advanced features than [Pagination](#pagination) component.
+
+#### Usage
+
 ```php
-/**
-* style :  danger, info, success, warning, default, primary
-*/
-echo $bootstrap->button->danger('string_label','type(button or submit)')->large()->icon('glyph , fa etc..')->render();
-
-
-function list : large(), small(), tiny(), icon(), tiny(), medium(), block(), disable(), active(), left(), right()
-
-
-// Button dropdown & dropup
-
-//structure array for dropdown and dropup menu
-        $drop = array(
-                        array('name'=>'Header',
-                                'link'=>'#',
-                                'divider'=>'',
-                                'header'=>TRUE),
-                        array('name'=>'DIVIDer',
-                                'link'=>'#',
-                                'divider'=>TRUE,
-                                'disable'=>''
-                                ),
-                        array('name'=>'Disable',
-                                'link'=>'#',
-                                'disable'=>TRUE,
-                                'divider'=>''
-                                )
-                    );
-
-/**/exp dropup
-echo $bootstrap->button->danger('string_label')->icon('glyphicon glyphicon-envelope')->dropup($drop)->render();
-
-/**/exp dropdown
-echo $bootstrap->button->danger('string_label')->icon('glyphicon glyphicon-envelope')->dropdown($drop)->render();
-
-//Button Group
-/**/structure array for button group
-        $button = array(array('name'=>'1','style'=>'danger','type'=>'button'),
-                        array('name'=>'2','style'=>'success','type'=>'submit'));
-$bootstrap->button->group($button,'postion: left or right');
-
-
-//Button Toolbar
-/**
-* structure array for button toolbar
-*/
-$button = array(
-            array(
-                array(
-                    array('name'=>'1','style'=>'danger','type'=>'button'),
-                    array('name'=>'5','style'=>'info','type'=>'button'))),
-            array(
-                array(
-                    array('name'=>'2','style'=>'success','type'=>'submit')))
-            );
-
-$bootstrap->button->toolbar($button,'left');
-
-
+use O2System\Bootstrap\Factory\Pager;
+...
+$pager = new Pager();
+...
 ```
 
-Table
-----------------------
+### Pagination
+
+Pagination provides pagination links for a site or app with the multi-page pagination component, or the simpler [Pager](#pager) alternative.
+
+#### Usage
+
 ```php
-$bootstrap->table->set_headers(['id' => 'ID', 'title' => 'Title']);
-$bootstrap->table->set_rows(array(
-                               array(
-                                     'id' => 1,
-                                     'title' => 'Testing'
-                                   ),
-                              array(
-                                     'id' => 2,
-                                     'title' => 'Testing 2'
-                                    )
-                           ));
-$bootstrap->table->striped()->responsive();
-echo $bootstrap->table->render();
+use O2System\Bootstrap\Factory\Pagination;
+...
+$pagination = new Pagination();
+...
 ```
 
+### Panel
 
-Form
-----------------------
+Panel is a boxed component consists of header, body and footer section. Panel is useful to put components into a box which is easy to be read.
+
+#### Usage
+
 ```php
-//structure array for form
-        $form_field = array(
-                array('label'=>'Nama Depan','name'=>'first_name','type'=>'text','value'=>''),
-                array('label'=>'Nama Belakang','name'=>'last_name','type'=>'text','value'=>''),
-                array('label'=>'Email','name'=>'email','type'=>'email','value'=>''),
-                array('label'=>'Password','name'=>'password','type'=>'password','value'=>'')
+use O2System\Bootstrap\Factory\Panel;
+...
+$panel = new Panel();
+...
+```
 
-            );
+### Progress
 
-        $action = 'www.o2system.com/form';
-        $method = 'post';
+Progress provides up-to-date feedback on the progress of a workflow or action with simple yet flexible bars.
 
-example inline form
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Progress;
+...
+$progress = new Progress();
+...
+```
+
+### Slide
+
+Slide provides more advanced functionality than what Carousel component has. Decription, caption, link, and content might be modified based on the need.
+
+#### Usage
+```php
+use O2System\Bootstrap\Factory\Slide;
+...
+$slide = new Slide();
+...
+```
+
+### Table
+
+Class Table provides bootstrap styled table.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Table;
+...
+$table = new Table();
+...
+```
+
+### Tabs
+
+Tabs is a small flap or strip of material attached to or projecting from something, used to hold or manipulate it, or for identification and information.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Tabs;
+...
+$tabs = new Tabs();
+...
+```
+
+### Tag
+
+Tag provides most of HTML tags available to be used with the other components. Attributes might be inserted as well.
+
+#### Usage 
+
+```php
+use O2System\Bootstrap\Factory\Tag;
+...
+$tag = new Tag();
+...
+```
+
+### Thumbnail
+
+Thumbnail is a smaller sized image previewing the real sized image.
+
+#### Usage 
+
+```php
+use O2System\Bootstrap\Factory\Thumbnail;
+...
+$thumbnail = new Thumbnail();
+...
+```
+
+### Toolbar
+
+Toolbar combines set of button group into button toolbar for more complex component.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Toolbar;
+...
+$toolbar = new Toolbar();
+...
+```
+
+### Well
+
+Well component gives a simple effect on an element with an inset effect.
+
+#### Usage
+
+```php
+use O2System\Bootstrap\Factory\Well;
+...
+$well = new Well();
+...
+```
+
+## Interface
+
+Besides the usage of basic method listed above, the components could be modified using the methods provided in the Interface classes listed below.
+
+The interface has already been declared inside every component's class based on the need. Not every interface class is loaded. Therefore the usage of interface method must apply to what interface class declared in the component's class.
+
+#### Example
+
+```php
+
+<?php
+
+// import the needed class
+use O2System\Bootstrap\Factory\Header;
+
+class Example
+{
+    // instantiate the component
+    $header    = new Header();
+
+    // use the method taken from the FactoryInterface 
+    // which already declared in the Header component's class
+    $header->getAttributes();
+    ...
+}
+```
+
+### Interface Class and Methods List
+
+Below is the interface available for the current stable release:
+
+#### Alignment Interface
+
+This Class is used by this Component class:
+
+[Group](#group), [Label](#label), [Link](#link), [Lists](#lists), [Tag](#tag), and [Toolbar](#toolbar).
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `alignLeft()` | - | *to make the left alignment type to the paragraph* |
+| `alignRight()` | - | *to make the right alignment type to the paragraph* |
+| `pullLeft()` | - | *to pull the text block to the left* |
+| `pullRight()` | - | * to pull the text block to the right* |
+| `setPullClassPrefix($prefix)` | `$prefix`<br />`string:enum["left","right"]` <br />*required* | *to define the prefix to be used with the pull type of the text block* |
+| `textCenter()` | - | *to add attribute class *`text-center` *to the tag* |
+| `textJustify()` | - | *to add attribute class *`text-justify` *to the tag* |
+| `textLeft()` | - | *to add attribute class *`text-left` *to the tag* |
+| `textRight()` | - |  *to add attribute class *`text-right` *to the tag*  |
+
 ---
 
-echo $bootstrap->form->inline($form_field,$action,$method)->set_id('form-user')->render();
+#### Content Interface
 
-function list : horizontal() & vertical()
-```
+This Class is used by this Component class:
+
+[Alert](#alert), [HTML](#html), [Navbar](#navbar), [Panel](#panel), [Tag](#tag), and [Well](#well). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `prependContent($content)` | `$content`<br />`string`<br />*required* | *to append the content provided in the parameter for the component* |
+| `prependContent($content)` | `$content`<br />`string`<br />*required* | *to prepend the content provided in the parameter for the component* | 
+| `resetContent()` | - | *to clear the current content set for the component* |
+| `setContent($content)` | `$content`<br />`string`<br />*required* | *to set the content provided in the parameter for the component* |
+
+---
+
+#### Contextual Interface
+
+This Class is used by this Component class:
+
+[Alert](#alert), [Button](#button), [Label](#label), [Panel](#panel), and [Progress](#progress). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `isDanger()` | - | *to check if current context used in the component is* `danger` |
+| `isDefault()` | - | *to check if current context used in the component is* `default` |
+| `isInfo()` | - | *to check if current context used in the component is* `info` |
+| `isPrimary()` | - | *to check if current context used in the component is* `primary` |
+| `isSuccess()` | - | *to check if current context used in the component is* `success` |
+| `isWarning()` | - | *to check if current context used in the component is* `warning`
+| `setContextualClassPrefix($prefix)` | `$prefix`<br />`string:enum["left","right"]` <br />*required* | *to define the prefix to be used with the contextual class* |
+
+---
+
+#### Factory Interface 
+
+This Class is used by this Component class:
+
+[Alert](#alert), [Badge](#badge), [Button](#button), [Carousel](#carousel), [Embed](#embed), [Form](#form), [Grid](#grid), [Group](#group), [Header](#header), [HTML](#html),  [Image](#image), [Input](#input), [Jumbotron](#jumbotron), [Label](#label), [Lists](#lists), [Media](#media), [Navbar](#navbar), [Pager](#pager), [Panel](#panel), [Progress](#progress), [Slide](#slide), [Table](#table), [Tabs](#tabs), [Tag](#tag), [Thumbnail](#thumbnail), [Toolbar](#toolbar), and [Well](#well). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `addAttribute($attr, $value)` | `$attr` <br />`string` <br />*attribute name, required* <hr /> `$value` <br />`string` <br />*attribute value, required*  | *to add attributes to be used by a component* |
+| `addAttributes($attrs)` | `$attrs` <br />`array` <br />*required* | *to add attributes to be used by a component* |
+|  `addClasses($classes)` |  `$classes` <br />`array` <br />*required* | *to add class names to be used by a component* |
+|  `getAttribute($attr)` |  `$attr` <br />`string` <br />*attribute name, required* | *to get all class names used by a component* |
+| `getAttributes()` | - | *to get all attributes used by a component* |
+| `getClass()` | - | *to get all class names used by a component* |
+| `hasAttribute($attr)` | `$attr` <br />`string` <br />*required* | *to check if current component has an attribute defined in the parameter given* |
+| `removeAttribute($attr)` | `$attr` <br />`string` <br />*attribute name, required* | *to remove single attribute used by a component* |
+| `removeAttributes($attrs)` | `$attrs` <br />`array` <br />*attribute names, required* | *to add attributes to be used by a component* |
+| `removeClass($class)` | `$class` <br />`string` <br />*required* <br />*comma delimiter* | *to remove class name used by a component* |
+| `removeClasses($classes)` | `$classes` <br />`array` <br />*required* | *to remove class names used by a component* |
+| `setClass($class)` |  `$class` <br />`string` <br />*required* <br />*comma delimiter*  | *to set the class name to be used by a component* |
+
+---
+
+#### Icon Interface 
+
+This Class is used by this Component class:
+
+[Button](#button), [Label](#label), and [Nav](#nav). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `setIcon($class)` | `$icon` <br />`object` <br />*required* | *to set an icon to be used by a component* |
+
+---
+
+#### Items Interface
+
+This Class is used by this Component class:
+
+[Carousel](#carousel), [Fieldset](#fieldset), [Grid](#grid), [Group](#group), [Lists](#lists), and [Toolbar](#toolbar). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `addItems($items)` | `$items` <br />`array` <br />*list's items, required* | *to add items to be used by a List component* |
+| `addItem($item)` | `$item` <br />`object` <br />*required* | *to add an item to an existed List Component* |
+| `addLists($list)` | `$list` <br />`object` <br />*required* | *to add a* [Lists](#lists) *object to be used by a List component* |
+| `isEmpty()` | - | *to check if a List component is currently has empty items* |
+| `setItemsMap($map)` | `$map` <br />`object` <br />*required* | *to set a map to be used by a List componnent* |
+| `setNumRows($rows)` | `$rows` <br />`integer` <br />*required* | *to set a number of rows to be used by a List componnent* |
+| `setNumPerRows($num)` | `$num` <br />`integer` <br />*required* | *to set a number of rows to be displayed in a List componnent* |
+
+---
+
+#### Label Interface
+
+This Class is used by this Component class:
+
+[Button](#button). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `appendLabel($label)` | `$label` <br />`string` <br />*required* | *to append a label to currently existed label used by a componnent* |
+| `prependLabel($label)` | `$label` <br />`string` <br />*required* | *to prepend a label to currently existed label used by a componnent* |
+| `resetLabel()` | - | *to reset the label which is currently used by a componnent* |
+| `setLabel($label)` | `$label` <br />`string` <br />*required* | *to set a label to be used by a componnent* |
+
+---
+
+#### Printable Interface
+
+This Class is used by this Component class:
+
+[Alert](#alert), [Badge](#badge), [Group](#group), [Label](#label), [Lists](#lists), [Tag](#tag), and [Toolbar](#toolbar). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `isPrintHidden()` | - | *to add class attribute with value* `hidden-print` *to a component* |
+| `isPrintVisible()` | - |  *to add class attribute with value* `visible-print` *to a component*  |
+
+---
+
+#### Responsive Interface
+
+This Class is used by this Component class:
+
+[Badge](#badge), [Group](#group), [Label](#label), [Link](#link), [Lists](#lists), [Tag](#tag), and [Toolbar](#toolbar). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `isLargeHidden()` | - | *to add class attribute with value* `hidden-lg` *to a component* |
+| `isLargeVisible()` | - | *to add class attribute with value* `visible-lg` *to a component* |
+| `isMediumHidden()` | - | *to add class attribute with value* `hidden-md` *to a component* |
+| `isMediumVisible()` | - | *to add class attribute with value* `visible-md` *to a component* |
+| `isSmallHidden()` | - | *to add class attribute with value* `hidden-sm` *to a component* |
+| `isSmallVisible()` | - | *to add class attribute with value* `visible-sm` *to a component* |
+| `isXsmallHidden()` | - | *to add class attribute with value* `hidden-xs` *to a component* |
+| `isXsmallVisible()` | - | *to add class attribute with value* `visible-xs` *to a component* |
+
+---
+
+#### Size Interface
+
+This Class is used by this Component class:
+
+[Button](#button), [Group](#group), [Label](#label), [Lists](#lists), and [Well](#well). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `isTiny()` | - | *to add class attribute with value* `prefix-xs` *to a component* |
+| `isSmall()` | - | *to add class attribute with value* `prefix-sm` *to a component* |
+| `isMedium()` | - | *to add class attribute with value* `prefix-md` *to a component* |
+| `isLarge()` | - | *to add class attribute with value* `prefix-lg` *to a component* |
+| `setSizeClasFactorysPrefix($prefix)` | `$prefix`<br />`string` <br />*required* | *to define the prefix to be used with the Size class* |
+
+---
+
+#### Typography Interface
+
+This Class is used by this Component class:
+
+[Badge](#badge), [Label](#label), [Link](#link), and [Tag](#tag). 
+
+##### Methods Available
+
+| Method | Parameters | Description |
+| ------- | ---------- | ----------- |
+| `textCapitalize()` | - | *to add class attribute with value* `text-capitalize` *to a component* |
+| `textDanger()` | - | *to add class attribute with value* `text-danger` *to a component* |
+| `textLowerCase()` | - | *to add class attribute with value* `text-lowercase` *to a component* |
+| `textMuted()` | - | *to add class attribute with value* `text-muted` *to a component* |
+| `textPrimary()` | - | *to add class attribute with value* `text-primary` *to a component* |
+| `textSmall()` | - | *to add class attribute with value* `text-small` *to a component* |
+| `textSuccess()` | - | *to add class attribute with value* `text-success` *to a component* |
+| `textUpperCase()` | - | *to add class attribute with value* `text-uppercase` *to a component* |
+| `textWarning()` | - | *to add class attribute with value* `text-warning` *to a component* |
