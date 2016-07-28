@@ -33,7 +33,7 @@ $myButton = new Header();
 #### Available O2System Bootstrap Factory Component's Class
 
 Here are a set of components could be used in class instantiate.
-For detail description of each components, please see the [component's list]() section or click one of the component below:
+For detail description of each components, please see the [component's list](#components-class-list) section or click one of the component below:
 
 | Component's Name | Component's Name | Component's Name |
 | ---------------- | ---------------- | ---------------- |
