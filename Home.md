@@ -5,7 +5,7 @@
 In the header section of php class, use the O2System Bootstrap's component as follows:
 
 ```php
-use O2System\Bootstrap\Factory\{{component}};
+use O2System\Bootstrap\Components\{{component}};
 ```
 
 > Replace `:Component` with O2System Bootstrap Factory Class Name.
@@ -13,7 +13,7 @@ use O2System\Bootstrap\Factory\{{component}};
 #### Example
 
 ```php
-use O2System\Bootstrap\Factory\Header;
+use O2System\Bootstrap\Components\Header;
 ```
 
 ### Declaration
