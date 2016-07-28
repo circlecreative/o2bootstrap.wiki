@@ -8,7 +8,7 @@ In the header section of php class, use the O2System Bootstrap's component as fo
 use O2System\Bootstrap\Components\{{component}};
 ```
 
-> Replace `:Component` with O2System Bootstrap Factory Class Name.
+> Replace `{{component}}` with O2System Bootstrap Component's Class Name.
 
 #### Example
 
@@ -52,7 +52,7 @@ For detail description of each components, please see the [component's list](#co
 
 ### Modifying
 
-All components declared would be in the original shape as Bootstrap's does including its attributes.
+All components declared would be rendered by its default attributes.
 To modify the component, O2System Bootstrap Factory uses some methods attached to the declared component's instance.
 
 #### Example
@@ -66,7 +66,7 @@ $myHeader->setTitle('My Header');
 $myHeader->setSubtext( 'My Header Subtext' );
 ```
 
-Please refer to available methods list for each components used.
+Please refer to available built in methods list for each components used.
 
 ## Components Class List
 
@@ -130,14 +130,6 @@ Below is a set of method could be used to manipulate the basic usage of this com
 Badge is numerical indicators of how many items are associated with a link. 
 It is used to easily highlight new or unread items by adding a `<span class="badge">` to some other components.
 
-#### Usage
-
-```php
-use O2System\Bootstrap\Components\Badge;
-...
-$badge = new Badge();
-...
-```
 #### Basic Usage
 
 ```php
