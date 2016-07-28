@@ -5,7 +5,7 @@
 In the header section of php class, use the O2System Bootstrap's component as follows:
 
 ```php
-use O2System\Bootstrap\Factory\{{component}};
+use O2System\Bootstrap\Components\{{component}};
 ```
 
 > Replace `:Component` with O2System Bootstrap Factory Class Name.
@@ -13,7 +13,7 @@ use O2System\Bootstrap\Factory\{{component}};
 #### Example
 
 ```php
-use O2System\Bootstrap\Factory\Header;
+use O2System\Bootstrap\Components\Header;
 ```
 
 ### Declaration
@@ -90,7 +90,7 @@ $alert = new Alert($content, $type);
 ##### Basic Example
 ```php
 <?php
-use O2System\Bootstrap\Factory\Alert;
+use O2System\Bootstrap\Components\Alert;
 ...
 $alertSuccess = new Alert('This is an example of success alert', 'success');
 ...
@@ -104,7 +104,7 @@ This component could be manipulated using built in methods created in the class.
 
 ```php
 <?php
-use O2System\Bootstrap\Factory\Alert;
+use O2System\Bootstrap\Components\Alert;
 ...
 $alertSuccess = new Alert('This is an example of success alert', 'success');
 
@@ -133,7 +133,7 @@ It is used to easily highlight new or unread items by adding a `<span class="bad
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Badge;
+use O2System\Bootstrap\Components\Badge;
 ...
 $badge = new Badge();
 ...
@@ -154,8 +154,8 @@ $alert = new Badge($count, $component);
 ##### Basic Example
 ```php
 <?php
-use O2System\Bootstrap\Factory\Alert;
-use O2System\Bootstrap\Component\Link;
+use O2System\Bootstrap\Components\Alert;
+use O2System\Bootstrap\Components\Link;
 ...
 //create a badge for a link
 $badge = new Badge(40, Link( 'My Link', 'http://myurl.com' ));
@@ -170,8 +170,8 @@ This component could be manipulated using built in methods created in the class.
 
 ```php
 <?php
-use O2System\Bootstrap\Component\Alert;
-use O2System\Bootstrap\Component\Link;
+use O2System\Bootstrap\Components\Alert;
+use O2System\Bootstrap\Components\Link;
 ...
 $badge = new Badge(30, Link('My Link', '#'));
 
@@ -198,7 +198,7 @@ Breadcrumb indicates the current page's location within a navigational hierarchy
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Breadcrumbs;
+use O2System\Bootstrap\Components\Breadcrumbs;
 ...
 $breadcrumbs = new Breadcrumbs();
 ...
@@ -211,7 +211,7 @@ Generating a bootstrap styled button.
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Button;
+use O2System\Bootstrap\Components\Button;
 ...
 $button = new Button();
 ...
@@ -228,7 +228,7 @@ Carousel class is a class to create a component for cycling through elements, li
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Carousel;
+use O2System\Bootstrap\Components\Carousel;
 ...
 $carousel = new Carousel();
 ...
@@ -241,7 +241,7 @@ A dropdown is a menu which is toggleable that allows the user to choose one valu
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Dropdown;
+use O2System\Bootstrap\Components\Dropdown;
 ...
 $dropdown = new Dropdown();
 ...
@@ -254,7 +254,7 @@ Embed is a class which make it possible for browsers to determine video or slide
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Embed;
+use O2System\Bootstrap\Components\Embed;
 ...
 $embed = new Embed();
 ...
@@ -267,7 +267,7 @@ Fieldset is used to group related elements in a form and draws a box around the 
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Fieldset;
+use O2System\Bootstrap\Components\Fieldset;
 ...
 $fieldset = new Fieldset();
 ...
@@ -280,7 +280,7 @@ Form is a component that allows a user to enter data that is sent to a server fo
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Form;
+use O2System\Bootstrap\Components\Form;
 ...
 $form = new Form();
 ...
@@ -293,7 +293,7 @@ Grid is used for creating page layouts through a series of rows and columns that
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Grid;
+use O2System\Bootstrap\Components\Grid;
 ...
 $grid = new Grid();
 ...
@@ -306,7 +306,7 @@ Group is a component which collect a series of other components all together int
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Group;
+use O2System\Bootstrap\Components\Group;
 ...
 $group = new Group();
 ...
@@ -319,7 +319,7 @@ Header is A simple shell for an h1 to appropriately space out and segment sectio
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Header;
+use O2System\Bootstrap\Components\Header;
 ...
 $header = new Header();
 ...
@@ -336,7 +336,7 @@ Image is a component to wrap an image file.
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Image;
+use O2System\Bootstrap\Components\Image;
 ...
 $image = new Image();
 ...
@@ -348,7 +348,7 @@ Input is a text field where user could insert short occurrence of text to be pro
 
 #### Usage
 ```php
-use O2System\Bootstrap\Factory\Input;
+use O2System\Bootstrap\Components\Input;
 ...
 $input = new Input();
 ...
@@ -361,7 +361,7 @@ Jumbotron is a lightweight, flexible component that can optionally extend the en
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Jumbotron;
+use O2System\Bootstrap\Components\Jumbotron;
 ...
 $jumbotron = new Jumbotron();
 ...
@@ -374,7 +374,7 @@ Label is a text component which explains an text field component, for example in
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Label;
+use O2System\Bootstrap\Components\Label;
 ...
 $label = new Label();
 ...
@@ -387,7 +387,7 @@ Link is a hyperlinks which could be clicked to jump to another document or point
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Link;
+use O2System\Bootstrap\Components\Link;
 ...
 $link = new Link();
 ...
@@ -400,7 +400,7 @@ List is a component that wrapped items into an ordered or unordered list.
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Lists;
+use O2System\Bootstrap\Components\Lists;
 ...
 $lists = new Lists();
 ...
@@ -413,7 +413,7 @@ Media component is an abstract element used as the basis for building more compl
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Media;
+use O2System\Bootstrap\Components\Media;
 ...
 $media = new Media();
 ...
@@ -430,7 +430,7 @@ Navs available in Bootstrap have shared markup, starting with the base .nav clas
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Nav;
+use O2System\Bootstrap\Components\Nav;
 ...
 $nav = new Nav();
 ...
@@ -443,7 +443,7 @@ Navbar is a navigation header that is placed at the top of the page.
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Navbar;
+use O2System\Bootstrap\Components\Navbar;
 ...
 $navbar = new Navbar();
 ...
@@ -456,7 +456,7 @@ Pager is a form of pagination and provides previous and next buttons but has mor
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Pager;
+use O2System\Bootstrap\Components\Pager;
 ...
 $pager = new Pager();
 ...
@@ -469,7 +469,7 @@ Pagination provides pagination links for a site or app with the multi-page pagin
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Pagination;
+use O2System\Bootstrap\Components\Pagination;
 ...
 $pagination = new Pagination();
 ...
@@ -482,7 +482,7 @@ Panel is a boxed component consists of header, body and footer section. Panel is
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Panel;
+use O2System\Bootstrap\Components\Panel;
 ...
 $panel = new Panel();
 ...
@@ -495,7 +495,7 @@ Progress provides up-to-date feedback on the progress of a workflow or action wi
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Progress;
+use O2System\Bootstrap\Components\Progress;
 ...
 $progress = new Progress();
 ...
@@ -507,7 +507,7 @@ Slide provides more advanced functionality than what Carousel component has. Dec
 
 #### Usage
 ```php
-use O2System\Bootstrap\Factory\Slide;
+use O2System\Bootstrap\Components\Slide;
 ...
 $slide = new Slide();
 ...
@@ -520,7 +520,7 @@ Class Table provides bootstrap styled table.
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Table;
+use O2System\Bootstrap\Components\Table;
 ...
 $table = new Table();
 ...
@@ -533,7 +533,7 @@ Tabs is a small flap or strip of material attached to or projecting from somethi
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Tabs;
+use O2System\Bootstrap\Components\Tabs;
 ...
 $tabs = new Tabs();
 ...
@@ -546,7 +546,7 @@ Tag provides most of HTML tags available to be used with the other components. A
 #### Usage 
 
 ```php
-use O2System\Bootstrap\Factory\Tag;
+use O2System\Bootstrap\Components\Tag;
 ...
 $tag = new Tag();
 ...
@@ -559,7 +559,7 @@ Thumbnail is a smaller sized image previewing the real sized image.
 #### Usage 
 
 ```php
-use O2System\Bootstrap\Factory\Thumbnail;
+use O2System\Bootstrap\Components\Thumbnail;
 ...
 $thumbnail = new Thumbnail();
 ...
@@ -572,7 +572,7 @@ Toolbar combines set of button group into button toolbar for more complex compon
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Toolbar;
+use O2System\Bootstrap\Components\Toolbar;
 ...
 $toolbar = new Toolbar();
 ...
@@ -585,7 +585,7 @@ Well component gives a simple effect on an element with an inset effect.
 #### Usage
 
 ```php
-use O2System\Bootstrap\Factory\Well;
+use O2System\Bootstrap\Components\Well;
 ...
 $well = new Well();
 ...
@@ -604,7 +604,7 @@ The interface has already been declared inside every component's class based on 
 <?php
 
 // import the needed class
-use O2System\Bootstrap\Factory\Header;
+use O2System\Bootstrap\Components\Header;
 
 class Example
 {
